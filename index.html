@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Nona – Cocina Tradicional</title>
+  <meta name="description" content="Big Nona – Delivery de comidas rápidas, viandas y menú para congelar. Cocina tradicional con sabor casero. Pedí por WhatsApp." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <img src="logo.png" alt="Big Nona Logo" class="logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Inicio</a></li>
+        <li><a href="#ofertas" class="nav-link">Ofertas</a></li>
+        <li><a href="#menu-diario" class="nav-link">Menú del Día</a></li>
+        <li><a href="#viandas" class="nav-link">Viandas</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="#" class="nav-link admin-toggle" id="adminToggle" title="Panel Admin"><i class="fas fa-lock"></i></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Carrito">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-animation">
+      <div class="food-particle" style="--delay:0s; --x:10%; --y:20%">🍕</div>
+      <div class="food-particle" style="--delay:1.5s; --x:80%; --y:15%">🍗</div>
+      <div class="food-particle" style="--delay:3s; --x:60%; --y:70%">🥗</div>
+      <div class="food-particle" style="--delay:0.8s; --x:30%; --y:80%">🍝</div>
+      <div class="food-particle" style="--delay:2.2s; --x:90%; --y:55%">🥘</div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-fire"></i> Delivery Rápido</div>
+      <h1 class="hero-title">La cocina de la<br/><span class="hero-highlight">Nona</span> en tu puerta</h1>
+      <p class="hero-subtitle">Comidas caseras, viandas frescas y menú para congelar.<br/>Sabor tradicional directo a tu hogar.</p>
+      <div class="hero-buttons">
+        <a href="#menu-diario" class="btn btn-primary"><i class="fas fa-utensils"></i> Ver Menú</a>
+        <a href="#ofertas" class="btn btn-outline"><i class="fas fa-tag"></i> Ofertas del Día</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">🕐</span><span>Envío Express</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">🏠</span><span>Casero</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">❤️</span><span>Con amor</span></div>
+      </div>
+    </div>
+    <div class="hero-image-container">
+      <div class="hero-plate-ring"></div>
+      <img src="logo.png" alt="Big Nona" class="hero-logo-large" />
+    </div>
+  </section>
+
+  <!-- ===== CAROUSEL OFERTAS ===== -->
+  <section class="section offers-section" id="ofertas">
+    <div class="section-header">
+      <span class="section-tag">🔥 Especiales</span>
+      <h2 class="section-title">Ofertas del Día</h2>
+      <p class="section-sub">Aprovechá estos precios increíbles por tiempo limitado</p>
+      <button class="btn btn-sm btn-outline admin-only hidden" id="addOfferBtn"><i class="fas fa-plus"></i> Agregar Oferta</button>
+    </div>
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow arrow-prev" id="prevOffer" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+      <div class="carousel-track-container">
+        <div class="carousel-track" id="offerTrack"></div>
+      </div>
+      <button class="carousel-arrow arrow-next" id="nextOffer" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="carousel-dots" id="offerDots"></div>
+  </section>
+
+  <!-- ===== MENÚ DIARIO ===== -->
+  <section class="section menu-section" id="menu-diario">
+    <div class="section-header">
+      <span class="section-tag">📅 Hoy</span>
+      <h2 class="section-title">Menú del Día</h2>
+      <p class="section-sub" id="menuDate"></p>
+      <button class="btn btn-sm btn-outline admin-only hidden" id="addMenuItemBtn"><i class="fas fa-plus"></i> Agregar Plato</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- ===== VIANDAS / PARA CONGELAR ===== -->
+  <section class="section viandas-section" id="viandas">
+    <div class="section-header">
+      <span class="section-tag">❄️ Para Llevar</span>
+      <h2 class="section-title">Viandas & Para Congelar</h2>
+      <p class="section-sub">Preparaciones listas para calentar o congelar cuando quieras</p>
+      <button class="btn btn-sm btn-outline admin-only hidden" id="addViandasBtn"><i class="fas fa-plus"></i> Agregar Vianda</button>
+    </div>
+    <div class="viandas-grid" id="viandasGrid"></div>
+  </section>
+
+  <!-- ===== BANNER CTA WHATSAPP ===== -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <div class="cta-icon"><i class="fab fa-whatsapp"></i></div>
+      <h2>¿Tenés dudas o querés consultar disponibilidad?</h2>
+      <p>Chateá con nosotros directamente por WhatsApp</p>
+      <a href="https://wa.me/542914648646" target="_blank" class="btn btn-whatsapp">
+        <i class="fab fa-whatsapp"></i> Escribinos ahora
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="section contacto-section" id="contacto">
+    <div class="section-header">
+      <span class="section-tag">📍 Estamos Aquí</span>
+      <h2 class="section-title">Contacto</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+        <h3>WhatsApp</h3>
+        <p id="contactPhone">291 464-8646</p>
+        <a href="https://wa.me/542914648646" target="_blank" class="btn btn-sm btn-whatsapp">Escribir</a>
+        <button class="edit-btn admin-only hidden" data-field="contactPhone" title="Editar"><i class="fas fa-pen"></i></button>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <h3>Horarios</h3>
+        <p id="contactHours">Lun–Sáb: 10:00 a 14:00 hs<br/>Domingo cerrado</p>
+        <button class="edit-btn admin-only hidden" data-field="contactHours" title="Editar"><i class="fas fa-pen"></i></button>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h3>Zona de Entrega</h3>
+        <p id="contactZone">Bahía Blanca y alrededores</p>
+        <button class="edit-btn admin-only hidden" data-field="contactZone" title="Editar"><i class="fas fa-pen"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Big Nona" class="footer-logo" />
+        <p>Cocina tradicional con sabor casero. Delivery en Bahía Blanca.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#ofertas">Ofertas</a></li>
+          <li><a href="#menu-diario">Menú del Día</a></li>
+          <li><a href="#viandas">Viandas</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Seguinos</h4>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="https://wa.me/542914648646" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Big Nona – Cocina Tradicional. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING WHATSAPP ===== -->
+  <a href="https://wa.me/542914648646" target="_blank" class="whatsapp-float" id="whatsappFloat" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-pulse"></span>
+  </a>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Tu Pedido</h3>
+      <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Tu carrito está vacío</p>
+        <span>¡Agregá algo rico!</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal">
+        <span>Subtotal:</span><span id="cartSubtotal">$0</span>
+      </div>
+      <div class="cart-note">
+        <label for="cartNoteInput"><i class="fas fa-comment"></i> Nota (opcional):</label>
+        <textarea id="cartNoteInput" placeholder="Ej: sin cebolla, entregar a las 13hs..."></textarea>
+      </div>
+      <div class="cart-total">
+        <span>Total:</span><span id="cartTotal">$0</span>
+      </div>
+      <button class="btn btn-whatsapp btn-full" id="sendOrderBtn">
+        <i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp
+      </button>
+      <button class="btn btn-outline btn-sm btn-full" id="clearCartBtn">
+        <i class="fas fa-trash"></i> Vaciar Carrito
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div class="modal-overlay" id="adminOverlay" style="display:none">
+    <div class="modal admin-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-shield-alt"></i> Panel Administrador</h3>
+        <button class="modal-close" id="adminClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="adminPanelBody">
+        <div id="adminLoginForm">
+          <p class="admin-subtitle">Ingresá la contraseña de administrador</p>
+          <input type="password" class="form-input" id="adminPasswordInput" placeholder="Contraseña" />
+          <button class="btn btn-primary btn-full" id="adminLoginBtn">Ingresar</button>
+          <p class="admin-error hidden" id="adminError">Contraseña incorrecta</p>
+        </div>
+        <div id="adminDashboard" class="hidden">
+          <p class="admin-subtitle">Administración activa. Las opciones de edición están habilitadas.</p>
+          <div class="admin-sections">
+            <button class="admin-section-btn" onclick="document.getElementById('adminOverlay').style.display='none'; scrollToSection('ofertas')">
+              <i class="fas fa-tag"></i> Gestionar Ofertas
+            </button>
+            <button class="admin-section-btn" onclick="document.getElementById('adminOverlay').style.display='none'; scrollToSection('menu-diario')">
+              <i class="fas fa-utensils"></i> Gestionar Menú
+            </button>
+            <button class="admin-section-btn" onclick="document.getElementById('adminOverlay').style.display='none'; scrollToSection('viandas')">
+              <i class="fas fa-box"></i> Gestionar Viandas
+            </button>
+            <button class="admin-section-btn danger" onclick="confirmLogout()">
+              <i class="fas fa-sign-out-alt"></i> Cerrar Sesión Admin
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DISH CRUD MODAL ===== -->
+  <div class="modal-overlay" id="dishOverlay" style="display:none">
+    <div class="modal dish-modal">
+      <div class="modal-header">
+        <h3 id="dishModalTitle"><i class="fas fa-utensils"></i> Plato</h3>
+        <button class="modal-close" id="dishClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="dishForm">
+          <input type="hidden" id="dishId" />
+          <input type="hidden" id="dishCategory" />
+          <div class="form-group">
+            <label class="form-label">Nombre del Plato *</label>
+            <input type="text" class="form-input" id="dishName" placeholder="Ej: Milanesa napolitana" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-input" id="dishDesc" rows="2" placeholder="Ingredientes o descripción..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio *</label>
+            <input type="number" class="form-input" id="dishPrice" placeholder="2500" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Emoji / Ícono</label>
+            <input type="text" class="form-input" id="dishEmoji" placeholder="🍽️" maxlength="4" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Etiqueta (ej: Nuevo, Popular, Sin TACC)</label>
+            <input type="text" class="form-input" id="dishTag" placeholder="Popular" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">¿Destacado en Oferta?</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="dishIsOffer" />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Es oferta del día</span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Disponible</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="dishAvailable" checked />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Disponible hoy</span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="dishCancel">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="dishSave">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRM DELETE MODAL ===== -->
+  <div class="modal-overlay" id="deleteOverlay" style="display:none">
+    <div class="modal delete-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-exclamation-triangle"></i> Confirmar</h3>
+        <button class="modal-close" id="deleteClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>¿Estás seguro de que querés eliminar este plato?</p>
+        <div class="form-actions">
+          <button class="btn btn-outline" id="deleteCancelBtn">Cancelar</button>
+          <button class="btn btn-danger" id="deleteConfirmBtn">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INLINE EDIT MODAL ===== -->
+  <div class="modal-overlay" id="editOverlay" style="display:none">
+    <div class="modal edit-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-pen"></i> Editar</h3>
+        <button class="modal-close" id="editClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" id="editFieldLabel">Valor</label>
+          <textarea class="form-input" id="editFieldInput" rows="3"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-outline" id="editCancel">Cancelar</button>
+          <button class="btn btn-primary" id="editSave">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
